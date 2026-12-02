@@ -204,13 +204,52 @@ export function Bars({ categories, series, stacked = true, height = 320, showVal
   );
 }
 
+/** Barre orizzontali impilate: una riga per categoria, segmenti per serie (nomi lunghi leggibili per intero). */
+export function HStack({ labels, series, onClick }: { labels: string[]; series: Series[]; onClick?: (i: number) => void }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  series = useVisible(series);
+  const [tip, setTip] = useState<Tip | null>(null);
+  const rowH = 28;
+  const lw = Math.min(Math.max(90, Math.max(...labels.map((l) => l.length)) * 6.8), w * 0.4);
+  const totals = labels.map((_, i) => series.reduce((s, x) => s + (x.values[i] ?? 0), 0));
+  const vmax = Math.max(1, ...totals);
+  const pw = Math.min(w - lw - 56, 720);
+  return (
+    <div ref={ref} style={{ position: "relative" }}>
+      <svg width={w} height={labels.length * rowH + 4} role="img" className="svgchart">
+        {labels.map((l, i) => {
+          let acc = 0;
+          return (
+            <g key={l + i} transform={`translate(0,${i * rowH})`} className={onClick ? "is-click" : undefined} onClick={() => onClick?.(i)}
+              onMouseMove={(e) => setTip({ x: e.nativeEvent.offsetX, y: e.nativeEvent.offsetY, title: `${l}: ${fmt(totals[i])}`, lines: series.filter((s) => s.values[i]).map((s) => ({ color: s.color, text: `${s.name}: ${fmt(s.values[i])}` })) })}
+              onMouseLeave={() => setTip(null)}>
+              <rect x={0} y={0} width={w} height={rowH} fill="transparent" />
+              <text x={lw - 8} y={rowH / 2 + 4} textAnchor="end" className="ax ax--label">{l.length > lw / 6.5 ? l.slice(0, Math.floor(lw / 6.5) - 1) + "…" : l}</text>
+              {series.map((s, k) => {
+                const v = s.values[i] ?? 0;
+                if (!v) return null;
+                const x = lw + (acc / vmax) * pw, bw = (v / vmax) * pw;
+                acc += v;
+                const last = acc >= totals[i];
+                return <rect key={k} className="hbar-grow" style={{ animationDelay: `${i * 30}ms` }} x={x} y={6} width={Math.max(1, bw - (last ? 0 : 2))} height={rowH - 12} rx={last ? 3 : 0} fill={s.color} />;
+              })}
+              <text x={lw + (totals[i] / vmax) * pw + 6} y={rowH / 2 + 4} className="ax ax--v">{fmt(totals[i])}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <Tooltip tip={tip} w={w} />
+    </div>
+  );
+}
+
 /** Barre orizzontali (classifiche). */
 export function HBars({ labels, values, color = "var(--series-1)", onClick, suffix = "" }: { labels: string[]; values: number[]; color?: string; onClick?: (i: number) => void; suffix?: string }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const rowH = 24;
   const lw = Math.min(Math.max(90, Math.max(...labels.map((l) => l.length)) * 6.6), w * 0.45);
   const vmax = Math.max(1, ...values);
-  const pw = w - lw - 56;
+  const pw = Math.min(w - lw - 56, 680); // barre non oltre 680px: restano leggibili anche a tutta larghezza
   return (
     <div ref={ref}>
       <svg width={w} height={labels.length * rowH + 4} role="img" className="svgchart">

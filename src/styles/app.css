@@ -479,7 +479,7 @@ button.legend__item[aria-pressed="false"] { opacity: 0.4; text-decoration: line-
 .analysis { grid-template-columns: 17.5rem minmax(0, 1fr); }
 .analysis__side { position: sticky; top: 5.2rem; max-height: calc(100vh - 6rem); overflow-y: auto; display: grid; gap: var(--s-5); scrollbar-width: thin; }
 .localnav { position: static; }
-@media (max-width: 980px) { .analysis__side { position: static; max-height: none; } }
+@media (max-width: 980px) { .analysis { grid-template-columns: 1fr; } .analysis__side { position: static; max-height: none; } }
 
 /* Rete: grafo a tutta larghezza con pannello sovrapposto */
 .net-wrap { position: relative; }
@@ -523,3 +523,18 @@ button.legend__item[aria-pressed="false"] { opacity: 0.4; text-decoration: line-
 .notice h2 { font-size: 1.3rem; margin-bottom: var(--s-2); }
 .cite { font-family: var(--font-name); background: var(--surface); border-left: 3px solid var(--data); padding: var(--s-3) var(--s-4); max-width: 75ch; }
 @media (max-width: 760px) { .credits { grid-template-columns: 1fr; } }
+
+/* Profili dei mestieri per carica: un solo pannello largo, colonne affiancate */
+.profili { display: grid; grid-template-columns: minmax(12rem, 1fr) repeat(3, minmax(0, 1.25fr)); gap: var(--s-5) var(--s-6); align-items: start; }
+.profili__lead { padding-right: var(--s-4); border-right: 1px solid var(--line-soft); align-self: stretch; display: flex; align-items: center; }
+.profili__col { display: grid; gap: 0.3rem; align-content: start; }
+.profili__col h3 { font-size: 1.15rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+.profili__note { font-family: var(--font-ui); font-size: 0.82rem; font-weight: 400; color: var(--ink-3); }
+.minibars { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.minibars li { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.5rem; align-items: baseline; }
+.minibars__label { font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.minibars__val { font-size: 0.88rem; color: var(--ink-2); font-variant-numeric: tabular-nums lining-nums; }
+.minibars__track { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--band); overflow: hidden; }
+.minibars__track > span { display: block; height: 100%; border-radius: 3px; transform-origin: left; animation: rise-x 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (max-width: 1100px) { .profili { grid-template-columns: repeat(3, minmax(0, 1fr)); } .profili__lead { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line-soft); padding: 0 0 var(--s-3); } }
+@media (max-width: 680px) { .profili { grid-template-columns: 1fr; } }

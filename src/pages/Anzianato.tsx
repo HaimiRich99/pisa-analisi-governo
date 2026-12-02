@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Bars, Chart, collectCharts, HBars, Lines } from "../components/Chart";
+import { Bars, Chart, collectCharts, HBars, HStack, Lines } from "../components/Chart";
 import { DataTable } from "../components/DataTable";
 import { Timeline } from "../components/Timeline";
 import { Chips, Fact, FilterGroup, FilterPanel, Icon, PersonLink, Section, Select, YearRange } from "../components/ui";
@@ -218,56 +218,60 @@ export function AnzProfessioni() {
   const roles = RUOLI_ANZ.filter((r) => fr.some((a) => a.r === r));
   const ident = fr.filter((a) => a.prof).length;
   const settori = topEntries(countBy(fr, (a) => a.sett));
-  const top3 = (r: string) => {
+  const [tuttiSettori, setTuttiSettori] = useState(false);
+  const profili = (["priore", "anziano #1", "anziano #2"] as const).filter((r) => roles.includes(r)).map((r) => {
     const xs = fr.filter((a) => a.r === r);
-    const c = topEntries(countBy(xs, (a) => a.prof)).slice(0, 3);
-    return { n: xs.length, id: xs.filter((a) => a.prof).length, c };
-  };
+    const id = xs.filter((a) => a.prof).length;
+    return { r, n: xs.length, id, top: topEntries(countBy(xs, (a) => a.prof)).slice(0, 3) };
+  });
+  const SETT = 7;
+  const settShown = tuttiSettori ? settori : settori.slice(0, SETT);
   return (
     <>
-      <div className="grid-3">
-        <div className="panel"><Fact big v={pct(fr.length ? (ident / fr.length) * 100 : 0)} l={`cariche con un mestiere indicato (${num(ident)} su ${num(fr.length)})`} /></div>
-        {(["priore", "anziano #1", "anziano #2"] as const).map((r) => {
-          const t = top3(r);
-          return (
-            <div key={r} className="panel stack" style={{ gap: "0.4rem" }}>
-              <h3>{ruoloLabel(r)}</h3>
-              <span className="small muted">{num(t.id)} su {num(t.n)} con mestiere</span>
-              {t.c.map(([p, n]) => <div key={p} className="row" style={{ justifyContent: "space-between" }}><span>{p}</span><span className="num muted">{n}</span></div>)}
-            </div>
-          );
-        }).slice(0, 2)}
-      </div>
-      <div className="section">
+      <section className="panel profili" aria-label="Mestieri per carica">
+        <div className="profili__lead">
+          <Fact big v={pct(fr.length ? (ident / fr.length) * 100 : 0)} l={`delle cariche ha un mestiere indicato (${num(ident)} su ${num(fr.length)})`} />
+        </div>
+        {profili.map((t) => (
+          <div key={t.r} className="profili__col">
+            <h3>{ruoloLabel(t.r)}{t.r === "anziano #2" && <span className="profili__note">il seggio delle Arti</span>}</h3>
+            <span className="small muted">mestiere indicato in {pct(t.n ? (t.id / t.n) * 100 : 0)} dei casi</span>
+            <ol className="minibars">
+              {t.top.map(([p, n]) => (
+                <li key={p}>
+                  <span className="minibars__label" title={p}>{p}</span>
+                  <span className="minibars__val">{pct(t.id ? (n / t.id) * 100 : 0)}</span>
+                  <span className="minibars__track"><span style={{ width: `${t.id ? (n / t.top[0][1]) * 100 : 0}%`, background: seriesVar(RUOLO_SLOT[t.r]) }} /></span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
+      <p className="hint" style={{ marginTop: "0.5rem" }}>Per ogni carica i tre mestieri più frequenti, in percentuale sulle cariche con mestiere indicato.</p>
+
+      <div className="block">
         <Chart
-          title="I dieci mestieri più frequenti"
+          title="I dieci mestieri più frequenti, per carica"
           sub="Grafie latine e volgari riunite con il glossario del ricercatore (Vinaio e Vinarius contano insieme)"
           legend={roles.map((r) => ({ label: ruoloLabel(r), color: seriesVar(RUOLO_SLOT[r]) }))}
           table={{ columns: ["Mestiere", ...roles.map(ruoloLabel), "Totale"], rows: profCounts.slice(0, 30).map(([p, n]) => [p, ...roles.map((r) => ct.get(p)?.get(r) ?? 0), n]) }}
         >
-          <Bars height={400} categories={top10} series={roles.map((r) => ({ name: ruoloLabel(r), color: seriesVar(RUOLO_SLOT[r]), values: top10.map((p) => ct.get(p)?.get(r) ?? 0) }))} />
+          <HStack labels={top10} series={roles.map((r) => ({ name: ruoloLabel(r), color: seriesVar(RUOLO_SLOT[r]), values: top10.map((p) => ct.get(p)?.get(r) ?? 0) }))} />
         </Chart>
       </div>
-      <div className="grid-2 section">
+
+      <div className="block">
         <Chart
           title="Settori professionali"
+          sub={`I mestieri raggruppati per settore. ${num(fr.filter((a) => a.sett).length)} cariche hanno un mestiere presente nel glossario; gli altri restano con la grafia della fonte.`}
           table={{ columns: ["Settore", "Cariche"], rows: settori }}
+          actions={settori.length > SETT && (
+            <button type="button" className="btn btn--ghost" onClick={() => setTuttiSettori((x) => !x)}>{tuttiSettori ? `Solo i primi ${SETT}` : `Mostra tutti (${settori.length})`}</button>
+          )}
         >
-          <HBars labels={settori.map(([s]) => s)} values={settori.map(([, n]) => n)} />
+          <HBars labels={settShown.map(([s]) => s)} values={settShown.map(([, n]) => n)} color="var(--data)" />
         </Chart>
-        <div className="stack">
-          {(["anziano #2"] as const).map((r) => {
-            const t = top3(r);
-            return (
-              <div key={r} className="panel stack" style={{ gap: "0.4rem" }}>
-                <h3>{ruoloLabel(r)}: il seggio delle Arti</h3>
-                <span className="small muted">{num(t.id)} su {num(t.n)} con mestiere</span>
-                {t.c.map(([p, n]) => <div key={p} className="row" style={{ justifyContent: "space-between" }}><span>{p}</span><span className="num muted">{n}</span></div>)}
-              </div>
-            );
-          })}
-          <p className="note">Il glossario dei mestieri riconduce {num(fr.filter((a) => a.sett).length)} cariche a un settore. I mestieri non presenti nel glossario restano con la grafia della fonte.</p>
-        </div>
       </div>
     </>
   );
