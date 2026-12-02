@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# generati da pipeline/build.py (la GitHub Action li rigenera a ogni deploy)
+public/data/
+tests/fixtures/
+__pycache__/
+*.pyc
+.DS_Store

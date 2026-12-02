@@ -1,0 +1,146 @@
+{
+ "famiglie": {
+  "Gambacorta": [
+   "gambacorta",
+   "gambacorti",
+   "gambacurtis",
+   "gambacurte"
+  ],
+  "Galletti": [
+   "galletti",
+   "galletto"
+  ],
+  "Alliata": [
+   "alliata",
+   "alliate",
+   "agliata",
+   "agliate",
+   "aliata"
+  ],
+  "Visconti": [
+   "visconti",
+   "viscontibus"
+  ],
+  "Lanfranchi": [
+   "lanfranchi",
+   "lanfrancis"
+  ],
+  "Santoro": [
+   "santoro",
+   "santori"
+  ],
+  "Astarii": [
+   "astarii",
+   "astaio",
+   "astarius"
+  ],
+  "Bonconti": [
+   "bonconti",
+   "buonconti"
+  ],
+  "de Cascina": [
+   "cascina",
+   "de cascina"
+  ],
+  "de Vico": [
+   "de vico",
+   "da vico"
+  ],
+  "Da San Casciano": [
+   "san casciano",
+   "casciano"
+  ],
+  "Rosselmini": [
+   "rosselmini",
+   "rosselminus"
+  ],
+  "Bertalotti": [
+   "bertalotti",
+   "bertalotto",
+   "bertaloctus",
+   "bertalocti",
+   "bartalotti",
+   "bartalotto",
+   "bartaloctus",
+   "bartalocti",
+   "barthalotti"
+  ],
+  "Gatti": [
+   "gatti",
+   "gactus"
+  ],
+  "Papa": [
+   "papa",
+   "pape"
+  ],
+  "Albizzi": [
+   "albizzi",
+   "albizo"
+  ],
+  "Scorno": [
+   "scorno",
+   "da scorno"
+  ],
+  "Pugliesi": [
+   "pugliesi"
+  ],
+  "Falcone": [
+   "falcone",
+   "falconis"
+  ],
+  "Gaetani": [
+   "gaetani",
+   "gaetanis"
+  ]
+ },
+ "nomi": {
+  "filippus": "filippo",
+  "philippus": "filippo",
+  "philippo": "filippo",
+  "filipus": "filippo",
+  "filippi": "filippo",
+  "petrus": "piero",
+  "petro": "piero",
+  "pierus": "piero",
+  "pietro": "piero",
+  "petri": "piero",
+  "iohannes": "giovanni",
+  "ihoannes": "giovanni",
+  "johannes": "giovanni",
+  "zane": "giovanni",
+  "iohannis": "giovanni",
+  "iohanni": "giovanni",
+  "andreas": "andrea",
+  "andreus": "andrea",
+  "nicholaus": "nicola",
+  "nicolaus": "nicola",
+  "niccolò": "nicola",
+  "niccolo": "nicola",
+  "laurentius": "lorenzo",
+  "lorentius": "lorenzo",
+  "benedictus": "benedetto",
+  "benedicti": "benedetto",
+  "bartholomeus": "bartolomeo",
+  "bartolo": "bartolomeo",
+  "bartalus": "bartolomeo",
+  "bartholomei": "bartolomeo",
+  "iacobus": "iacopo",
+  "jacobus": "iacopo",
+  "jacopo": "iacopo",
+  "franciscus": "francesco",
+  "francescus": "francesco",
+  "antonius": "antonio",
+  "ginus": "gino",
+  "ghinus": "gino",
+  "nerius": "nerio",
+  "paulus": "paolo",
+  "cinus": "cino",
+  "cynus": "cino",
+  "guilelmus": "guglielmo",
+  "guglielmus": "guglielmo",
+  "mattheus": "matteo",
+  "mateus": "matteo",
+  "stephanus": "stefano",
+  "lupus": "luppo"
+ }
+}
